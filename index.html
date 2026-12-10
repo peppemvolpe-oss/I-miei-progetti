@@ -425,22 +425,17 @@
           <article class="project reveal">
             <div class="num">03</div>
             <div>
-              <h3>SCACCHIO <span class="sub">La variante di scacchi che si gioca spostando la scacchiera</span></h3>
+              <h3>SCACCHIO <span class="sub">La variante di Andrea Antognetti</span></h3>
               <p>
-                L'app giocabile di <strong>SCACCHIO</strong>, la variante inventata dal mio amico
-                <strong>Andrea Antognetti</strong> (<a href="https://www.instagram.com/andrea_antognetti_/" target="_blank" rel="noopener">@andrea_antognetti_</a>):
-                la scacchiera è fatta di <strong>due metà</strong> e al tuo turno, invece di muovere un pezzo,
-                puoi spostare la metà superiore di lato — e gli alfieri cambiano colore di casa.
-                L'ho realizzata io per dare una mano ad Andrea: partite contro il computer con il Bot a
-                4 livelli, in due sullo stesso schermo oppure <strong>online con account e stanze a codice</strong>.
+                Questa è la versione di <strong>SCACCHIO</strong> per giocare: quella originale,
+                pensata insieme al suo creatore <strong>Andrea Antognetti</strong>
+                (<a href="https://www.instagram.com/andrea_antognetti_/" target="_blank" rel="noopener">@andrea_antognetti_</a>).
               </p>
               <ul class="tags">
                 <li>Gioco di scacchi</li><li>Idea di Andrea Antognetti</li><li>Online con account</li><li>Bot a 4 livelli</li>
               </ul>
               <div class="links">
-                <a class="go" href="../scacchio/">Gioca ora</a>
-                <a href="https://peppemvolpe-oss.github.io/Scacchio/" target="_blank" rel="noopener">Versione GitHub Pages</a>
-                <a href="https://github.com/peppemvolpe-oss/Scacchio" target="_blank" rel="noopener">Codice su GitHub</a>
+                <a class="go" href="https://peppemvolpe-oss.github.io/Scacchio-2.0/" target="_blank" rel="noopener">Gioca ora</a>
               </div>
               <p class="note-scacchio">
                 Questa versione di SCACCHIO è la mia, pensata insieme al creatore originale.
@@ -862,11 +857,11 @@
               : "Usa il menu del browser e scegli «Installa app» o «Aggiungi a schermata Home».";
             return;
           }
-          var promptEvent = deferredPrompt;
+          var installEvent = deferredPrompt;
           deferredPrompt = null;
           btn.hidden = true;
-          promptEvent.prompt();
-          promptEvent.userChoice.then(function (choice) {
+          installEvent["prompt"]();
+          installEvent.userChoice.then(function (choice) {
             if (choice && choice.outcome === "accepted") {
               status.textContent = "Installazione avviata: cerca l'icona «Peppe Scacchi» sul telefono.";
               status.classList.add("ok");
