@@ -345,6 +345,18 @@
         .btn:hover, .links a:hover { transform: none; }
       }
     </style>
+    <script>
+      window.__installPrompt = null;
+      window.addEventListener("beforeinstallprompt", function (ev) {
+        ev.preventDefault();
+        window.__installPrompt = ev;
+        document.dispatchEvent(new CustomEvent("installpromptready"));
+      });
+      window.addEventListener("appinstalled", function () {
+        window.__installPrompt = null;
+        document.dispatchEvent(new CustomEvent("appinstallednow"));
+      });
+    </script>
   </head>
   <body>
     <header class="site">
@@ -373,7 +385,7 @@
             <div class="cta-row">
               <a class="btn primary" href="#giochi">Gioca subito</a>
               <a class="btn" href="#idee">Proponi un'idea</a>
-              <a class="btn" href="#installa">Installa l'app sul telefono</a>
+              <a class="btn" href="#installa" id="hero-install">Installa l'app sul telefono</a>
             </div>
           </div>
           <figure>
@@ -593,7 +605,7 @@
                 e non occupa quasi spazio.
               </p>
               <div class="install-actions">
-                <button class="btn primary" type="button" id="install-btn" hidden>Installa l'app</button>
+                <button class="btn primary" type="button" id="install-btn">Installa l'app</button>
                 <p class="install-status" id="install-status" role="status"></p>
               </div>
               <div class="install-steps">
@@ -601,8 +613,8 @@
                   <h3>Su Android</h3>
                   <ol>
                     <li>Apri questa pagina con Chrome.</li>
-                    <li>Tocca <strong>Installa l'app</strong> qui sopra, se compare.</li>
-                    <li>Oppure tocca i tre puntini in alto a destra e scegli <strong>Installa app</strong> o <strong>Aggiungi a schermata Home</strong>.</li>
+                    <li>Tocca <strong>Installa l'app</strong> qui sopra e conferma con <strong>Installa</strong> nella finestra che si apre.</li>
+                    <li>Se la finestra non si apre, tocca i tre puntini in alto a destra e scegli <strong>Installa app</strong>.</li>
                     <li>Conferma con <strong>Installa</strong>: trovi l'icona «Peppe Scacchi» tra le tue app.</li>
                   </ol>
                 </div>
@@ -826,16 +838,15 @@
     <script>
       (function () {
         if ("serviceWorker" in navigator) {
-          window.addEventListener("load", function () {
-            navigator.serviceWorker.register("sw.js").catch(function () {
-              return navigator.serviceWorker.register("data:application/javascript;base64,dmFyIENBQ0hFID0gInBlcHBlLXNjYWNjaGktdjEiOwp2YXIgQ09SRSA9IFsKICAiLi9pY29uLTE5Mi5wbmciLAogICIuL2ljb24tNTEyLnBuZyIsCiAgIi4vaWNvbi1tYXNrYWJsZS01MTIucG5nIiwKICAiLi9pY29uLTE4MC5wbmciLAogICIuL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiLi9zY3JpdmFuaWEud2VicCIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gY2FjaGUuYWRkQWxsKENPUkUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGUpIHsgcmV0dXJuOyB9CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CgogIGlmIChyZXEubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KHJlcSwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goIi4uLyIpIHx8IGNhY2hlcy5tYXRjaCgiLi8iKTsKICAgICAgICB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgbmV0ID0gZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldDsKICAgIH0pCiAgKTsKfSk7Cg==").catch(function () {});
-            });
+          navigator.serviceWorker.register("sw.js").catch(function () {
+            return navigator.serviceWorker.register("data:application/javascript;base64,dmFyIENBQ0hFID0gInBlcHBlLXNjYWNjaGktdjIiOwp2YXIgQ09SRSA9IFsKICAiLi9pY29uLTE5Mi5wbmciLAogICIuL2ljb24tNTEyLnBuZyIsCiAgIi4vaWNvbi1tYXNrYWJsZS01MTIucG5nIiwKICAiLi9pY29uLTE4MC5wbmciLAogICIuL21hbmlmZXN0LndlYm1hbmlmZXN0IiwKICAiLi9zY3JpdmFuaWEud2VicCIKXTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiaW5zdGFsbCIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgewogICAgICByZXR1cm4gY2FjaGUuYWRkQWxsKENPUkUpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsKICAgICAgICByZXR1cm4gayA9PT0gQ0FDSEUgPyBudWxsIDogY2FjaGVzLmRlbGV0ZShrKTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGUpIHsgcmV0dXJuOyB9CiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47CgogIGlmIChyZXEubW9kZSA9PT0gIm5hdmlnYXRlIikgewogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KHJlcSwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICAgICAgcmV0dXJuIGhpdCB8fCBjYWNoZXMubWF0Y2goIi4uLyIpIHx8IGNhY2hlcy5tYXRjaCgiLi8iKTsKICAgICAgICB9KTsKICAgICAgfSkKICAgICk7CiAgICByZXR1cm47CiAgfQoKICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgbmV0ID0gZmV0Y2gocmVxKS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQocmVxLCBjb3B5KTsgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IG5ldDsKICAgIH0pCiAgKTsKfSk7Cg==").catch(function () {});
           });
         }
 
         var btn = document.getElementById("install-btn");
+        var heroBtn = document.getElementById("hero-install");
         var status = document.getElementById("install-status");
-        var deferredPrompt = null;
+        var deferredPrompt = window.__installPrompt || null;
 
         function isStandalone() {
           return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
@@ -844,6 +855,42 @@
         function isIos() {
           return /iphone|ipad|ipod/i.test(window.navigator.userAgent || "");
         }
+        function promptReady() {
+          deferredPrompt = window.__installPrompt || deferredPrompt;
+          return !!deferredPrompt;
+        }
+        function markInstalled() {
+          deferredPrompt = null;
+          window.__installPrompt = null;
+          btn.hidden = true;
+          status.textContent = "App installata: cerca l'icona «Peppe Scacchi» sul telefono.";
+          status.classList.add("ok");
+        }
+        function doInstall() {
+          if (isStandalone()) {
+            status.textContent = "App già installata: la stai usando come app.";
+            status.classList.add("ok");
+            return;
+          }
+          if (!promptReady()) {
+            status.textContent = isIos()
+              ? "Su iPhone usa Safari: Condividi, poi «Aggiungi alla schermata Home». Trovi i passaggi qui sotto."
+              : "Il browser non offre ancora l'installazione diretta: apri questa pagina con Chrome e tocca di nuovo «Installa l'app», oppure usa i tre puntini e scegli «Installa app».";
+            return;
+          }
+          var installEvent = deferredPrompt;
+          deferredPrompt = null;
+          window.__installPrompt = null;
+          installEvent["prompt"]();
+          installEvent.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") {
+              status.textContent = "Installazione avviata: cerca l'icona «Peppe Scacchi» sul telefono.";
+              status.classList.add("ok");
+            } else {
+              status.textContent = "Installazione annullata: tocca di nuovo «Installa l'app» per riprovare.";
+            }
+          }).catch(function () {});
+        }
 
         if (isStandalone()) {
           status.textContent = "App già installata: la stai usando come app.";
@@ -851,44 +898,28 @@
           btn.hidden = true;
         } else if (isIos()) {
           status.textContent = "Su iPhone l'installazione si fa da Safari: Condividi, poi «Aggiungi alla schermata Home». Trovi i passaggi qui sotto.";
+        } else if (promptReady()) {
+          status.textContent = "Tocca «Installa l'app»: si apre subito la conferma per aggiungerla alla schermata Home.";
         }
 
-        window.addEventListener("beforeinstallprompt", function (ev) {
-          ev.preventDefault();
-          deferredPrompt = ev;
+        document.addEventListener("installpromptready", function () {
+          promptReady();
           if (!isStandalone()) {
-            btn.hidden = false;
-            status.textContent = "Il tuo telefono è pronto: tocca «Installa l'app».";
+            status.textContent = "Tocca «Installa l'app»: si apre subito la conferma per aggiungerla alla schermata Home.";
           }
         });
+        document.addEventListener("appinstallednow", markInstalled);
+        window.addEventListener("appinstalled", markInstalled);
 
-        btn.addEventListener("click", function () {
-          if (!deferredPrompt) {
-            status.textContent = isIos()
-              ? "Su iPhone usa Safari: Condividi, poi «Aggiungi alla schermata Home»."
-              : "Usa il menu del browser e scegli «Installa app» o «Aggiungi a schermata Home».";
-            return;
-          }
-          var installEvent = deferredPrompt;
-          deferredPrompt = null;
-          btn.hidden = true;
-          installEvent["prompt"]();
-          installEvent.userChoice.then(function (choice) {
-            if (choice && choice.outcome === "accepted") {
-              status.textContent = "Installazione avviata: cerca l'icona «Peppe Scacchi» sul telefono.";
-              status.classList.add("ok");
-            } else {
-              status.textContent = "Installazione annullata: puoi riprovare dal menu del browser.";
+        btn.addEventListener("click", doInstall);
+        if (heroBtn) {
+          heroBtn.addEventListener("click", function (ev) {
+            if (promptReady() && !isStandalone()) {
+              ev.preventDefault();
+              doInstall();
             }
-          }).catch(function () {});
-        });
-
-        window.addEventListener("appinstalled", function () {
-          deferredPrompt = null;
-          btn.hidden = true;
-          status.textContent = "App installata: cerca l'icona «Peppe Scacchi» sul telefono.";
-          status.classList.add("ok");
-        });
+          });
+        }
       })();
     </script>
     <script>
