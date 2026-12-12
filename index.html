@@ -471,6 +471,117 @@
       footer.site a { color: var(--ink-soft); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; min-height: 2rem; }
       footer.site a:hover { color: var(--accent-strong); }
 
+      @media (max-width: 55.999rem) {
+        html { scroll-behavior: auto; }
+        body {
+          font-size: 1rem;
+          line-height: 1.55;
+          overflow-x: clip;
+          padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        }
+        .wrap {
+          padding-left: max(1rem, env(safe-area-inset-left, 0px));
+          padding-right: max(1rem, env(safe-area-inset-right, 0px));
+        }
+        [id], section, .page-head { scroll-margin-top: 7.25rem; }
+        header.site { padding-top: env(safe-area-inset-top, 0px); }
+        .nav {
+          display: block;
+          padding-top: 0.45rem;
+          padding-bottom: 0.45rem;
+        }
+        .wordmark { font-size: 1.28rem; line-height: 1; }
+        .wordmark img { width: 1.75rem; height: 1.75rem; border-radius: 0.48rem; }
+        .nav nav {
+          margin: 0.4rem 0 0;
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 0.2rem;
+          flex-wrap: nowrap;
+        }
+        .nav nav a {
+          min-width: 0;
+          min-height: 2.75rem;
+          padding: 0.35rem 0.12rem;
+          justify-content: center;
+          text-align: center;
+          border-radius: 0.8rem;
+          font-size: 0.82rem;
+          line-height: 1.12;
+        }
+        .hero { padding-top: 1.7rem; padding-bottom: 1.5rem; }
+        .hero-grid { gap: 1.2rem; }
+        .hero h1, .page-head h1 { font-size: clamp(2.3rem, 11vw, 3rem); }
+        .hero p.lead, .page-head p.lead { font-size: 1.06rem; margin-top: 0.85rem; }
+        .page-head { padding-top: 1.7rem; padding-bottom: 0.2rem; }
+        section { padding: 1.9rem 0; }
+        section.tight { padding-top: 0.8rem; }
+        .section-head { margin-bottom: 1.15rem; gap: 0.45rem 1rem; }
+        .section-head h2 { font-size: 1.85rem; }
+        .section-head .more { min-height: 2.75rem; display: inline-flex; align-items: center; }
+        .cta-row {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 0.6rem;
+          margin-top: 1.25rem;
+        }
+        .cta-row .btn:first-child { grid-column: 1 / -1; }
+        .btn {
+          min-height: 3rem;
+          padding: 0.65rem 0.8rem;
+          justify-content: center;
+          text-align: center;
+        }
+        .bento { gap: 0.75rem; }
+        .bento a.tile { padding: 1.2rem 1.05rem; border-radius: 1.1rem; }
+        .bento .tile .tile-icon { width: 2.25rem; height: 2.25rem; }
+        .bento .tile.wide .tile-icon { width: 2.7rem; height: 2.7rem; }
+        .bento .tile h3 { font-size: 1.45rem; }
+        .bento .tile.wide h3 { font-size: 1.75rem; }
+        .project { gap: 0.55rem; padding: 1.3rem 0; }
+        .project .num { font-size: 1.45rem; }
+        .project h3 { font-size: 1.42rem; }
+        .status-pill { margin: 0.35rem 0 0; }
+        .links { gap: 0.55rem; }
+        .links a { min-height: 2.75rem; padding: 0.55rem 0.9rem; }
+        .meta-row { gap: 0.3rem 1rem; }
+        .chips {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          padding-bottom: 0.35rem;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+        .chips::-webkit-scrollbar { display: none; }
+        .chips button { flex: 0 0 auto; min-height: 2.75rem; }
+        .post { padding: 1.25rem 0; }
+        .post h3 { font-size: 1.38rem; }
+        .article h1 { font-size: 2.15rem; }
+        .article .body { font-size: 1.05rem; margin-top: 1.35rem; }
+        .article .body p:first-child { font-size: 1.12rem; }
+        .article-nav { display: grid; }
+        .article-nav .btn { width: 100%; white-space: normal; }
+        .board-zone { gap: 1rem; }
+        .status { font-size: 1.15rem; padding: 0.75rem 0.95rem; }
+        .controls { gap: 0.55rem; }
+        .controls label { min-height: 2.75rem; }
+        .controls select, .controls button { min-height: 2.75rem; }
+        .movelist { max-height: 10rem; }
+        .idea-band, .install-band { padding: 1.35rem 1.05rem; border-radius: 1.15rem; }
+        .idea-form input, .idea-form select, .idea-form textarea,
+        .owner-login input { font-size: 1rem; min-height: 3rem; }
+        .idea-form .btn.primary, .owner-login .btn.primary { justify-self: stretch; width: 100%; }
+        .owner-toggle { min-height: 2.75rem; }
+        .install-band { gap: 1.1rem; }
+        .install-band .app-icon { width: 4.75rem; height: 4.75rem; border-radius: 1.05rem; }
+        .install-actions { display: grid; }
+        .install-actions .btn { width: 100%; }
+        footer.site { padding: 1.7rem 0 calc(1.9rem + env(safe-area-inset-bottom, 0px)); }
+        footer.site a { min-height: 2.75rem; }
+        a, button, select, input, textarea { -webkit-tap-highlight-color: transparent; }
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .page { animation: none; }
@@ -1112,6 +1223,11 @@
           document.title = post.title + " — peppe";
         }
 
+        var mobileNav = window.matchMedia("(max-width: 55.999rem)");
+        if (mobileNav.matches && "scrollRestoration" in window.history) {
+          window.history.scrollRestoration = "manual";
+        }
+
         function show(name, anchor) {
           Object.keys(pages).forEach(function (k) { pages[k].hidden = k !== name; });
           var navName = name === "articolo" ? "blog" : name;
@@ -1122,10 +1238,30 @@
           if (name !== "articolo") document.title = TITLES[name] || TITLES.home;
           if (anchor) {
             var target = document.getElementById(anchor);
-            if (target) { target.scrollIntoView(); return; }
+            if (target) {
+              target.scrollIntoView({
+                block: "start",
+                behavior: mobileNav.matches ? "auto" : "smooth"
+              });
+              return;
+            }
           }
-          window.scrollTo(0, 0);
+          window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: mobileNav.matches ? "auto" : "smooth"
+          });
         }
+
+        document.querySelectorAll('a[href^="#/"]').forEach(function (a) {
+          a.addEventListener("click", function (ev) {
+            if (!mobileNav.matches) return;
+            if (a.getAttribute("href") === window.location.hash) {
+              ev.preventDefault();
+              window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+            }
+          });
+        });
 
         function route() {
           var hash = window.location.hash || "#/";
