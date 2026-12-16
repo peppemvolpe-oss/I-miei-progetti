@@ -1,0 +1,66 @@
+name: Fox'n Games web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - sw.js
+      - .github/workflows/build-web.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: foxn-games-web
+  cancel-in-progress: false
+
+jobs:
+  build-web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica il sito
+        uses: actions/checkout@v4
+
+      - name: Scarica Fox'n Games
+        uses: actions/checkout@v4
+        with:
+          repository: peppemvolpe-oss/Peppe-progetti-App
+          path: app-source
+
+      - name: Prepara Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.35.7
+          channel: stable
+          cache: true
+
+      - name: Controlla e compila la versione web
+        working-directory: app-source
+        run: |
+          flutter pub get
+          flutter analyze --no-pub
+          flutter test --no-pub
+          flutter build web --release --no-pub --base-href /I-miei-progetti/app/ --web-resources-cdn
+
+      - name: Aggiorna la cartella app
+        run: |
+          rm -rf app
+          mkdir -p app
+          cp -R app-source/build/web/. app/
+          rm -rf app/canvaskit app/.last_build_id
+          rm -rf app-source
+
+      - name: Pubblica la versione web
+        run: |
+          git config user.name "Peppe Volpe"
+          git config user.email "peppemvolpe-oss@users.noreply.github.com"
+          git add app
+          if git diff --cached --quiet; then
+            echo "La versione web è già aggiornata."
+            exit 0
+          fi
+          version="$(python3 -c 'import json; print(json.load(open("app/version.json"))["version"])')"
+          git commit -m "Fox'n Games web $version [skip ci]"
+          git push
