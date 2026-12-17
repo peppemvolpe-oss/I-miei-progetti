@@ -3,7 +3,7 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 
-const RESOURCES = {"version.json": "01b0fba7e86f3f7624630fba9c64244e",
+const RESOURCES = {"version.json": "f469b7ae1d70634d8b09a0692299e0d5",
 "assets/shaders/ink_sparkle.frag": "ecc85a2e95f5e9f53123dcaf8cb9b6ce",
 "assets/assets/images/icon-512.png": "b8271ce4aaac2223263805ba739af664",
 "assets/assets/images/icon-192.png": "ab6503c68b596eec5af0f5119064400f",
@@ -17,7 +17,7 @@ const RESOURCES = {"version.json": "01b0fba7e86f3f7624630fba9c64244e",
 "main.dart.js": "425ea88cef7f9200d7f46f2d0d90e3f2",
 "index.html": "cf1b337a89effaf4a070f3b096cf21d1",
 "/": "cf1b337a89effaf4a070f3b096cf21d1",
-"flutter_bootstrap.js": "520b04aba14ec14faeb153240cddd60a",
+"flutter_bootstrap.js": "6c7800d4463819e552ec3114d498fd27",
 "canvaskit/skwasm_heavy.js": "413f5b2b2d9345f37de148e2544f584f",
 "canvaskit/canvaskit.js.symbols": "58832fbed59e00d2190aa295c4d70360",
 "canvaskit/canvaskit.wasm": "07b9f5853202304d3b0749d9306573cc",
