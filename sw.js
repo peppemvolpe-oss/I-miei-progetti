@@ -1,4 +1,4 @@
-var CACHE = "foxn-games-vetrina-v2";
+var CACHE = "foxn-games-vetrina-v3";
 
 self.addEventListener("install", function (event) {
   event.waitUntil(self.skipWaiting());
